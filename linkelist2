@@ -1,0 +1,89 @@
+// #include <stdio.h>
+// #include <stdlib.h>
+
+
+// struct Node {
+//     int data;
+//     struct Node* next;
+// };
+
+// int main() {
+//     struct Node* head = NULL;
+//     struct Node* second = NULL;
+//     struct Node* third = NULL;
+
+   
+//     head = (struct Node*)malloc(sizeof(struct Node));
+//     second = (struct Node*)malloc(sizeof(struct Node));
+//     third = (struct Node*)malloc(sizeof(struct Node));
+
+  
+//     head->data = 10;
+//     head->next = second;
+
+//     second->data = 20;
+//     second->next = third;
+
+//     third->data = 30;
+//     third->next = NULL;
+
+
+//     struct Node* ptr = head;
+//     printf("Linked List: ");
+//     while (ptr != NULL) {
+//         printf("%d -> ", ptr->data);
+//         ptr = ptr->next;
+//     }
+//     printf("NULL\n");
+
+//     return 0;
+// }
+
+
+#include <stdio.h>
+#include <stdlib.h>
+
+
+struct Node {
+    int data;
+    struct Node* next;
+};
+
+int main() {
+    struct Node* head = NULL;
+    struct Node* temp = NULL;
+    struct Node* newNode = NULL;
+    int n, i, value;
+
+    printf("Number's of Node");
+    scanf("%d", &n);
+
+    for(i = 0; i < n; i++) {
+ 
+        newNode = (struct Node*)malloc(sizeof(struct Node));
+        printf(" Value of Node %d : ", i + 1);
+        scanf("%d", &newNode->data);
+        newNode->next = NULL;
+
+        if(head == NULL) {
+           
+            head = newNode;
+            temp = newNode;
+        } else {
+        
+            temp->next = newNode;
+            temp = newNode;
+        }
+    }
+
+
+    temp = head;
+    printf("Linked List: ");
+    while(temp != NULL) {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");
+
+    return 0;
+}
